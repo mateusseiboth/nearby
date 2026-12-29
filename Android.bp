@@ -1,0 +1,35 @@
+// Google's Nearby Connections and Nearby Share (Quick Share) protocol buffers, as a lite Java
+// library for LineageOS for PCs' PcQuickShare (packages/apps/PcQuickShare). Only the wire formats:
+// the Nearby Connections frames, the Nearby Share frames and the enums they use. The rest of this
+// repository (Google's C++ implementation) is not built.
+package {
+    default_applicable_licenses: ["external_nearby_license"],
+}
+
+license {
+    name: "external_nearby_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}
+
+java_library {
+    name: "nearby-quickshare-protos-lite",
+    proto: {
+        type: "lite",
+        canonical_path_from_root: false,
+        include_dirs: [
+            "external/protobuf/src",
+            "external/protobuf/java",
+        ],
+    },
+    srcs: [
+        "connections/implementation/proto/offline_wire_formats.proto",
+        "proto/sharing_enums.proto",
+        "sharing/proto/wire_format.proto",
+        // wire_format.proto imports google/protobuf/timestamp.proto, which the lite runtime lacks.
+        ":libprotobuf-internal-protos",
+    ],
+    static_libs: ["libprotobuf-java-lite"],
+    visibility: ["//packages/apps/PcQuickShare"],
+}
